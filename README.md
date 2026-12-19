@@ -32,3 +32,6 @@ python main.py
 
 
 On nixos run: export LD_LIBRARY_PATH=$NIX_LD_LIBRARY_PATH
+
+
+cd ~/Safe/Files/"Slay the Spire v2.3.4" && nix-shell -E 'with import <nixpkgs> {}; mkShell { buildInputs = [ openjdk8 ]; shellHook = "export LD_LIBRARY_PATH=${lib.makeLibraryPath [ libxxf86vm libx11 libxext libxcursor libxrandr libxi libGL openal ]}:\$LD_LIBRARY_PATH; java -jar ModTheSpire.jar"; }'
